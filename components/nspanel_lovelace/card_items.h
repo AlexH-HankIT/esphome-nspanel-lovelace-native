@@ -83,9 +83,15 @@ protected:
 
 class ScreensaverEntityItem : public EntitiesCardEntityItem {
 public:
-  using EntitiesCardEntityItem::EntitiesCardEntityItem;
+  ScreensaverEntityItem(const std::string &uuid, std::shared_ptr<Entity> entity);
+  ScreensaverEntityItem(
+      const std::string &uuid, std::shared_ptr<Entity> entity,
+      const std::string &display_name);
 
 protected:
+  static void state_on_off_fn(StatefulPageItem *me);
+  void set_on_state_callback_(const char *type) override;
+
   // output: ~~icon~iconColor~displayName~value
   std::string &render_(std::string &buffer) override;
 };
