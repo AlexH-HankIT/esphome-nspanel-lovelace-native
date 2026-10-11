@@ -1,0 +1,21 @@
+packages:
+  - !include '../tasks-example.yaml'
+esphome:
+  build_path: ./build/ci-tasks
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [nspanel_lovelace]
+nspanel_lovelace:
+  screensaver:
+    type: screensaver2
+    entities:
+      - entity_id: delete
+      - entity_id: delete
+      - entity_id: delete
+      - entity_id: sensor.example_pressure
+        precision: 1
+      - entity_id: binary_sensor.example_window
+      - entity_id: switch.example_pump
+      - entity_id: light.example_desk
